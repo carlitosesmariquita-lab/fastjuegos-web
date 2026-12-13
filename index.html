@@ -1,1 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FastJuegos — Launcher Oficial y Planes</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(18, 25, 40, 0.82);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #00e5ff;
+      --blue: #3b82f6;
+      --green: #22c55e;
+      --purple: #a855f7;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--cyan);
+      top: -150px;
+      left: -110px;
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: var(--blue);
+      bottom: -160px;
+      right: -110px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      transition: transform 0.16s, filter 0.16s, background 0.16s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #06101c;
+      box-shadow: 0 10px 26px rgba(0, 229, 255, 0.22);
+    }
+
+    .btn-discord {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #e0e7ff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 36px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: #67e8f9;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      margin-top: 16px;
+      color: #cbd5e1;
+      font-size: 16px;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-cta .btn {
+      padding: 14px 24px;
+      font-size: 15px;
+    }
+
+    .download-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .hero-side {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .hero-side img {
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 229, 255, 0.2);
+    }
+
+    .hero-side h2 {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-side p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .mini-stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .mini-stat {
+      background: rgba(18, 25, 40, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 15px;
+      color: var(--cyan);
+    }
+
+    .mini-stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Packs Grid */
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pack-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pack-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pack-accent, var(--cyan));
+    }
+
+    .pack-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pack-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--pack-accent, var(--cyan));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pack-price-wrap {
+      text-align: right;
+    }
+
+    .pack-price {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .pack-note {
+      font-size: 11px;
+      font-weight: 600;
+      color: #86efac;
+      margin-top: 5px;
+    }
+
+    .pack-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .pack-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pack-accent, var(--cyan));
+      margin-top: 2px;
+    }
+
+    .pack-desc {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    .pack-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .pack-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      background: linear-gradient(135deg, var(--pack-accent, var(--cyan)), var(--blue));
+      color: #06101c;
+    }
+
+    .pack-tiers {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pack-tier-sec {
+      display: block;
+      text-align: center;
+      padding: 13px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      color: #e9d5ff;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      margin-top: 6px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #050810;
+      padding: 26px 20px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      .packs-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">
+        <img src="logo.png" alt="FastJuegos" />
+        <div>Fast<span>Juegos</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="#planes">Planes</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#descargar">Descargar</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Discord</a>
+        <a id="nav-download-btn" href="https://github.com/carlitosesmariquita-lab/fastjuegos-updates/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Instalar Launcher</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="badge">
+            <span class="dot"></span>
+            <span id="version-badge">Launcher oficial para Windows</span>
+          </div>
+          <h1>Tu catálogo de juegos en <span>un solo launcher</span>.</h1>
+          <p class="hero-desc">
+            Descarga e instala tus juegos en un clic, mira en vivo a qué estás jugando, presume tu estado en Discord Rich Presence y recibe actualizaciones automáticas.
+          </p>
+          <div id="descargar" class="hero-cta">
+            <a id="hero-download-btn" href="https://github.com/carlitosesmariquita-lab/fastjuegos-updates/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              ⬇ Descargar FastJuegos (.exe)
+            </a>
+            <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+              Unirme al Discord oficial
+            </a>
+          </div>
+          <p id="download-note" class="download-note">Compatible con Windows 10 y Windows 11 (64 bits).</p>
+        </div>
+
+        <div class="hero-side">
+          <img src="logo.png" alt="FastJuegos Logo" />
+          <h2>FastJuegos Launcher</h2>
+          <p>Instalación guiada · Actualizaciones automáticas</p>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>100+</strong><span>Juegos Coop</span></div>
+            <div class="mini-stat"><strong>500+</strong><span>Modo Historia</span></div>
+            <div class="mini-stat"><strong>En vivo</strong><span>Discord RPC</span></div>
+            <div class="mini-stat"><strong>1 clic</strong><span>Descarga y juega</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="planes">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Acceso al catálogo</div>
+          <h2 class="section-title">Planes y Packs disponibles</h2>
+          <p class="section-sub">Elige tu plan ideal y solicítalo directamente en nuestro servidor de Discord.</p>
+        </div>
+        <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Ir al Discord →</a>
+      </div>
+
+      <div class="packs-grid">
+        <article class="pack-card" style="--pack-accent: #00e5ff;">
+          <div>
+            <div class="pack-top">
+              <span class="pack-badge">Cooperativo</span>
+              <div class="pack-price-wrap">
+                <span class="pack-price">$2 USD</span>
+                <div class="pack-note">Catálogo disponible al realizar esta compra</div>
+              </div>
+            </div>
+            <h3 class="pack-title">Pack Cooperativo</h3>
+            <div class="pack-sub">100 juegos cooperativos</div>
+            <p class="pack-desc">Ideal para jugar en línea o en equipo con tus amigos sin parar.</p>
+            <ul class="pack-list">
+              <li>✓ Acceso a 100 juegos cooperativos</li>
+              <li>✓ Descarga directa desde FastJuegos</li>
+              <li>✓ 1 código de activación</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="pack-cta">Solicitar en Discord ($2 USD)</a>
+        </article>
+
+        <article class="pack-card" style="--pack-accent: #3b82f6;">
+          <div>
+            <div class="pack-top">
+              <span class="pack-badge">Modo Historia</span>
+              <div class="pack-price-wrap">
+                <span class="pack-price">$5 USD</span>
+                <div class="pack-note">Catálogo disponible al realizar esta compra</div>
+              </div>
+            </div>
+            <h3 class="pack-title">Pack Modo Historia</h3>
+            <div class="pack-sub">500 juegos en modo historia</div>
+            <p class="pack-desc">Una biblioteca gigante de campañas, aventuras y mundos para disfrutar a tu ritmo.</p>
+            <ul class="pack-list">
+              <li>✓ Acceso a 500 juegos en modo historia</li>
+              <li>✓ Actualizaciones automáticas del catálogo</li>
+              <li>✓ 1 código de activación</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="pack-cta">Solicitar en Discord ($5 USD)</a>
+        </article>
+
+        <article class="pack-card" style="--pack-accent: #22c55e;">
+          <div>
+            <div class="pack-top">
+              <span class="pack-badge">Más popular</span>
+              <div class="pack-price-wrap">
+                <span class="pack-price">$8 USD</span>
+                <div class="pack-note">Catálogo disponible al realizar esta compra</div>
+              </div>
+            </div>
+            <h3 class="pack-title">All Catálogo</h3>
+            <div class="pack-sub">600 juegos (Cooperativos + Historia)</div>
+            <p class="pack-desc">Todo el catálogo unido: los 100 juegos cooperativos más los 500 juegos en modo historia.</p>
+            <ul class="pack-list">
+              <li>✓ 100 juegos cooperativos incluidos</li>
+              <li>✓ 500 juegos en modo historia incluidos</li>
+              <li>✓ 600 juegos en total con 1 código</li>
+            </ul>
+          </div>
+          <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="pack-cta">Solicitar en Discord ($8 USD)</a>
+        </article>
+
+        <article class="pack-card" style="--pack-accent: #a855f7;">
+          <div>
+            <div class="pack-top">
+              <span class="pack-badge">Pack Amigos</span>
+              <div class="pack-price-wrap">
+                <span class="pack-price">Desde $12 USD</span>
+                <div class="pack-note">Catálogo disponible al realizar esta compra</div>
+              </div>
+            </div>
+            <h3 class="pack-title">Pack Amigos</h3>
+            <div class="pack-sub">Todos los juegos para jugar con tu grupo</div>
+            <p class="pack-desc">Elige 2 o 4 códigos independientes con acceso total al catálogo para jugar juntos.</p>
+            <ul class="pack-list">
+              <li>✓ 2 amigos (2 códigos): $12 USD</li>
+              <li>✓ 4 amigos (4 códigos): $20 USD</li>
+              <li>✓ Incluye todos los juegos cooperativos y modo historia</li>
+            </ul>
+          </div>
+          <div class="pack-tiers">
+            <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="pack-tier-sec">2 amigos · $12 USD</a>
+            <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer" class="pack-cta">4 amigos · $20 USD</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <h2 class="section-title">¿Cómo empezar en 3 pasos?</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">Paso 1</div>
+          <h3>Instala el launcher</h3>
+          <p>Descarga el instalador oficial de FastJuegos para Windows desde el botón de arriba y ábrelo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Paso 2</div>
+          <h3>Pide tu código en Discord</h3>
+          <p>Únete al servidor oficial, elige el plan que quieras y recibe tu código de acceso único.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">Paso 3</div>
+          <h3>Canjea y juega</h3>
+          <p>Ingresa tu código en FastJuegos, descarga tus juegos en un clic y disfruta.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 FastJuegos. Todos los derechos reservados.</span>
+      <div class="footer-links">
+        <a href="https://discord.gg/GSWS6sQxGY" target="_blank" rel="noopener noreferrer">Discord Oficial</a>
+        <a href="https://github.com/carlitosesmariquita-lab/fastjuegos-updates/releases/latest" target="_blank" rel="noopener noreferrer">Descargas</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('https://api.github.com/repos/carlitosesmariquita-lab/fastjuegos-updates/releases/latest');
+        if (!res.ok) return;
+        const release = await res.json();
+        const tag = release.tag_name || '';
+        const exe = Array.isArray(release.assets)
+          ? release.assets.find((a) => String(a.name || '').toLowerCase().endsWith('.exe'))
+          : null;
+        if (tag) {
+          document.getElementById('version-badge').textContent = 'Versión oficial ' + tag + ' · Windows';
+        }
+        if (exe && exe.browser_download_url) {
+          document.getElementById('hero-download-btn').href = exe.browser_download_url;
+          document.getElementById('nav-download-btn').href = exe.browser_download_url;
+          document.getElementById('download-note').textContent = 'Descarga directa (' + exe.name + ') · Windows 10 y 11.';
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

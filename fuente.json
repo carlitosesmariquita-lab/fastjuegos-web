@@ -1,1 +1,16 @@
-
+{
+  "name": "FastJuegos Catálogo",
+  "downloads": [
+    {
+      "title": "How to Fish",
+      "pack": "cooperativo",
+      "steamAppId": "123456",
+      "fileSize": "398 MB",
+      "uploadDate": "2026-12-13",
+      "executableHint": "How to Fish.exe",
+      "uris": [
+        "https://github.com/carlitosesmariquita-lab/fastjuegos-juego/releases/download/game/How.to.Fish.zip"
+      ]
+    }
+  ]
+}
